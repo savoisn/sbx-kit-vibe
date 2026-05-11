@@ -1,0 +1,20 @@
+schemaVersion: "1"
+kind: agent
+name: vibe  
+agent:
+  image: "docker/sandbox-templates:shell-docker"
+  aiFilename: VIBE.md
+  persistence: persistent
+  entrypoint:
+    run: [vibe]
+
+environment:
+  variables:
+    IS_SANDBOX: "1"
+
+commands:
+  install:
+    - command: "curl -LsSf https://mistral.ai/vibe/install.sh | bash"
+      user: "1000"
+      description: Install Mistral Vibe
+
